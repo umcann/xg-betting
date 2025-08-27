@@ -1,0 +1,23 @@
+data:
+  leagues: ["E0"]            # PL örnek: E0
+  seasons: ["2324"]          # 23-24
+  source: "https://www.football-data.co.uk/mmz4281/{season}/{league}.csv"
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+
+features:
+  lookback_matches: 6        # form penceresi
+  include_elo: false         # ilk etapta kapalı
+  target: "FTR"              # H/D/A
+  poisson_targets: ["FTHG","FTAG"]
+
+model:
+  split: "time"              # zaman temelli
+  test_start_date: "2024-02-01"
+  random_state: 42
+
+value:
+  book_cols: ["B365H","B365D","B365A"]  # örnek kolonlar
+  overround_norm: "proportional"        # oransal normalize
+  kelly_cap: 0.03                       # %3 üst sınır
